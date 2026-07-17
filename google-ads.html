@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Google Ads Winning Strategy — Marketing Playbooks</title>
+<meta name="description" content="A profit-first Google Ads playbook for service businesses: single keyword ad groups, phrase match, negative-keyword hygiene, quality score, presence targeting, and closed-loop ROAS tracking." />
+<link rel="canonical" href="https://limjyg.github.io/marketing-playbooks/google-ads.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Google Ads Winning Strategy" />
+<meta property="og:description" content="One keyword, one ad, one landing page — and measure actual profit, not clicks." />
+<meta property="og:url" content="https://limjyg.github.io/marketing-playbooks/google-ads.html" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="theme-ads">
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="dot"></span> Marketing Playbooks</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="meta-ads.html">Meta Ads</a></li>
+      <li><a href="google-ads.html" class="active">Google Ads</a></li>
+      <li><a href="seo.html">SEO</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Playbooks</a> / Google Ads</div>
+    <span class="pill"><span class="d"></span> Paid search</span>
+    <h1 style="margin-top:16px">Google Ads Winning Strategy</h1>
+    <p class="one-liner">Win on search by making one keyword → one ad → one landing page match perfectly, spending only on buyer-intent terms, ruthlessly excluding waste, and optimising for actual paid-customer profit — not clicks.</p>
+  </div>
+</section>
+
+<div class="wrap narrow prose">
+
+  <div class="block">
+    <p>A search-advertising playbook for <strong>service businesses</strong>. Two ideas carry it: pay only for searches from people ready to buy, give each of those searches a tailored experience, and measure success in <strong>dollars of profit</strong> — not vanity metrics. The tactics below are mainstream, sound Google Ads practice.</p>
+    <div class="toc">
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#keywords">Keywords</a></li>
+        <li><a href="#skags">Single keyword ad groups</a></li>
+        <li><a href="#settings">Campaign settings</a></li>
+        <li><a href="#cpc">Lowering cost-per-click</a></li>
+        <li><a href="#remarketing">Cold vs warm</a></li>
+        <li><a href="#roas">Closed-loop ROAS tracking</a></li>
+        <li><a href="#landing">Landing pages</a></li>
+        <li><a href="#automation">Automating with Claude Code</a></li>
+        <li><a href="#compliance">Compliance</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="block reveal" id="philosophy">
+    <h2>Philosophy — profit, not vanity metrics</h2>
+    <ul>
+      <li><strong>Profit / return on ad spend (ROAS) is the only metric that matters.</strong> Clicks, CTR and even form-fills can be spam or low quality. Track source-to-payment or you're flying blind.</li>
+      <li><strong>Ignore most of what Google tells you to do.</strong> The "optimization score" / Recommendations tab and the account-manager calls are geared to make you spend more, not earn more. Turn off auto-apply recommendations.</li>
+      <li><strong>Search network only</strong> for a small service business — the "garage sale rule": search is the rare good find; Performance Max, Display, Demand Gen and Video are largely junk/accidental-click traffic. (Shopping is for e-commerce.)</li>
+    </ul>
+  </div>
+
+  <div class="block reveal" id="keywords">
+    <h2>Keywords — buyer intent only</h2>
+    <p>A "keyword" is the whole search phrase, not one word. Match types, via a bullseye:</p>
+    <ul>
+      <li><strong>Broad match — avoid.</strong> Google's ML pulls in junk ("plumber salary", "DIY clogged drain").</li>
+      <li><strong>Phrase match — the winner.</strong> The search must <em>contain</em> your phrase, capturing the thousand ways people phrase the same intent.</li>
+      <li><strong>Exact match — too narrow.</strong> Few people type the exact phrase.</li>
+    </ul>
+    <p>Find them with Google's free <strong>Keyword Planner</strong> — cast wide, then narrow to your city (the default is the whole country = wasted spend). Keep buyer-intent terms ("emergency X near me"); drop jobs, courses, DIY, equipment/supply, and competitor brand searches. Multiply services by cities in a <strong>city × service matrix</strong>, dropping tiny areas with no volume.</p>
+  </div>
+
+  <div class="block reveal" id="skags">
+    <h2>Single Keyword Ad Groups (SKAGs) — the core tactic</h2>
+    <div class="callout rule">
+      <p><strong>One search term → one tailored ad → one tailored landing page.</strong> The search must match the ad must match the landing page must match the email and the sales call — one uniform experience end to end.</p>
+    </div>
+    <p>Most competitors run one generic ad against 50 keywords, so 49/50 times the ad is wrong. SKAGs fix that and, by design, raise Quality Score.</p>
+  </div>
+
+  <div class="block reveal" id="settings">
+    <h2>Campaign settings that stop waste</h2>
+    <ul>
+      <li><strong>Search network only</strong> (the garage-sale rule above).</li>
+      <li><strong>Location = "presence", not "interest".</strong> The default "interest" shows ads to anyone worldwide merely interested in your city. Also <strong>exclude other countries</strong> to kill VPN/bot clicks. Target ~50 km around the city core (unless customers travel to you).</li>
+      <li><strong>Skip audience segmentation</strong> for cold search — don't narrow who can convert. Segmentation is for remarketing only. Include all devices.</li>
+      <li><strong>Turn off Google's auto-recommendations.</strong></li>
+    </ul>
+  </div>
+
+  <div class="block reveal" id="cpc">
+    <h2>Lowering cost-per-click</h2>
+    <ol>
+      <li><strong>Smart-bidding warm-up</strong> — a new account needs time for Google to learn.</li>
+      <li><strong>Don't rank for bad terms</strong> — SKAGs largely solve this; otherwise remove the offending keyword.</li>
+      <li><strong>Raise Quality Score</strong> = expected CTR + ad relevance + landing-page relevance. Higher = cheaper clicks; SKAGs raise all three.</li>
+    </ol>
+    <p><strong>Bid strategy path:</strong> start on Maximize Conversions (optimise for form leads) → graduate to target ROAS once you've fed in real paid-customer data.</p>
+    <h3>Negative keywords (two layers)</h3>
+    <ul>
+      <li><strong>Universal reusable list:</strong> jobs, DIY, schools, training, certification, "free", research, definitions, coupons, existing-customer support.</li>
+      <li><strong>Ongoing mining</strong> of the search-terms report to cut money-wasters (real examples: "DJ hiring" = job-board traffic; "wedding DJ Vancouver" = wrong geography — both silently burning budget).</li>
+    </ul>
+    <h3>Split testing &amp; ad real estate</h3>
+    <p>Test dozens/hundreds of ad variants, find the one outlier, run it for years. <strong>Pin the root keyword to headline position 1</strong>; let offers rotate. Maximise sitelinks, callouts and structured snippets — bigger ads get more clicks (with enough volume to be meaningful).</p>
+  </div>
+
+  <div class="block reveal" id="remarketing">
+    <h2>Cold vs warm — remarketing</h2>
+    <p>Everything above targets cold traffic. Add a Google tag to build an audience of past visitors, then <strong>re-serve them search ads (RLSA)</strong> — warmer, higher conversion, worth paying more per click. Display remarketing is hit-or-miss; only ever use Display for remarketing, never cold.</p>
+  </div>
+
+  <div class="block reveal" id="roas">
+    <h2>Closed-loop ROAS tracking — the real payoff</h2>
+    <div class="steps">
+      <div class="step"><p><strong>URL parameters</strong> carry context per click: term (keyword), campaign, gclid (Google click ID), source, medium.</p></div>
+      <div class="step"><p><strong>Hidden form fields</strong> on the landing page capture those parameters.</p></div>
+      <div class="step"><p>On submit, the <strong>CRM logs the lead</strong> with its source / keyword / campaign / gclid.</p></div>
+      <div class="step"><p>When that lead <strong>pays</strong>, update a dashboard with true revenue per customer → your real ROAS.</p></div>
+      <div class="step"><p><strong>Upload conversions back into Google Ads</strong> so it optimises bids toward keywords that produce actual payers, not a flat assumed value.</p></div>
+    </div>
+    <div class="callout"><p>Set this up <em>before</em> spending — without it you cannot judge ROAS.</p></div>
+  </div>
+
+  <div class="block reveal" id="landing">
+    <h2>Landing pages</h2>
+    <p>The second half of the SKAG match. Key levers: message-match the exact search; social proof; a founder video that sells <em>you</em>; the form on the landing page itself (not a secondary page); and <strong>speed-to-lead</strong> — calling within 60 seconds can produce up to 4× more sales versus the ~48-hour average, at zero extra ad spend. Split-test everything; reuse one winning formula across pages.</p>
+  </div>
+
+  <div class="block reveal" id="automation">
+    <h2>Automating the whole account with Claude Code</h2>
+    <p>The strategy stays yours; Claude is the fast hands. After a one-time API/OAuth setup, Claude Code can build a configured search campaign from your domain, bulk-generate ads (headlines, descriptions, sitelinks, callouts — hundreds in minutes), generate matching landing pages, apply the universal negative-keyword list, build a ROAS dashboard, audit the account on request, and mine negative search terms from live data. It <strong>proposes, you approve</strong> before anything goes live — mandatory on a real ad-spend account.</p>
+  </div>
+
+  <div class="block reveal" id="compliance">
+    <h2>Compliance — narrow scope</h2>
+    <div class="callout warn">
+      <span class="lbl">⚠ Healthcare-advertising note</span>
+      <p>Neither business here is a healthcare service — <strong>Little Forest</strong> is a preschool and <strong>Two Doctors</strong> is an aquaponics business — so the full toolkit (testimonials, superlatives, promotions) applies to both; just keep claims honest. Singapore's MOH HCSA / SMC ECEG rules bind <em>only</em> content promoting an actual clinical/medical practice or trading on a doctor's identity; that content stays factual/educational, human-reviewed, and never auto-published.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta-band">
+  <h2>Poke holes in it</h2>
+  <p>Especially the "Performance Max is junk" take and the offline-conversion tracking flow — tell me where your experience differs.</p>
+  <a class="btn btn-primary" href="mailto:info@littleforest.sg?subject=Google%20Ads%20playbook%20feedback">Send feedback</a>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <a class="brand" href="index.html" style="color:#fff"><span class="dot"></span> Marketing Playbooks</a>
+      <p style="margin-top:8px;max-width:34ch">A living reference for running Meta, Google Ads and SEO with Claude Code.</p>
+    </div>
+    <div class="foot-links">
+      <a href="meta-ads.html">Meta Ads</a>
+      <a href="google-ads.html">Google Ads</a>
+      <a href="seo.html">SEO</a>
+      <a href="mailto:info@littleforest.sg?subject=Marketing%20Playbooks%20feedback">Feedback</a>
+    </div>
+    <div class="foot-note">Shared privately for review · figures and tactics are self-noted and evolving · not financial or legal advice.</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

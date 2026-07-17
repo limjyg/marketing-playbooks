@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://limjyg.github.io/marketing-playbooks/sitemap.xml

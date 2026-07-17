@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEO: Blog Scale + Service Pages — Marketing Playbooks</title>
+<meta name="description" content="A content-first SEO playbook: genuinely good voice-driven blog posts build authority that lifts money-keyword service pages, on a crawlable, Lighthouse-100 site — with keyword research and publishing automated through Claude Code." />
+<link rel="canonical" href="https://limjyg.github.io/marketing-playbooks/seo.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="SEO: Blog Posts at Scale + Service Pages" />
+<meta property="og:description" content="Content is king. Blog posts build authority; service pages capture buyers." />
+<meta property="og:url" content="https://limjyg.github.io/marketing-playbooks/seo.html" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="theme-seo">
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="dot"></span> Marketing Playbooks</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="meta-ads.html">Meta Ads</a></li>
+      <li><a href="google-ads.html">Google Ads</a></li>
+      <li><a href="seo.html" class="active">SEO</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Playbooks</a> / SEO</div>
+    <span class="pill"><span class="d"></span> Organic search</span>
+    <h1 style="margin-top:16px">SEO: Blog Posts at Scale + Service Pages</h1>
+    <p class="one-liner">Win organic search by mass-publishing genuinely good, voice-driven blog posts (which build authority) that lift a tasteful set of money-keyword service pages (which capture buyers) — on a technically clean, crawlable site.</p>
+  </div>
+</section>
+
+<div class="wrap narrow prose">
+
+  <div class="block">
+    <p>A content-first SEO playbook for <strong>service businesses</strong>. Two tactics do the work: <strong>blog posts at scale</strong> (authority) and <strong>service pages</strong> (money keywords). Everything else — keyword research, on-page, technical, off-page — supports those two.</p>
+    <div class="toc">
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#keywords">Keyword research</a></li>
+        <li><a href="#blogs">Blog posts at scale</a></li>
+        <li><a href="#service">Service pages</a></li>
+        <li><a href="#onpage">On-page SEO</a></li>
+        <li><a href="#technical">Technical SEO</a></li>
+        <li><a href="#voice">Voice docs</a></li>
+        <li><a href="#offpage">Off-page SEO</a></li>
+        <li><a href="#automation">Automating &amp; deploying</a></li>
+        <li><a href="#compliance">Compliance</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="block reveal" id="philosophy">
+    <h2>Philosophy — content is king, rank is money</h2>
+    <ul>
+      <li><strong>Why rank matters:</strong> ~40% of searchers click the #1 organic result, ~20% the second, dropping steeply after. Higher rank → more clicks → more customers.</li>
+      <li><strong>SEO is a black box</strong> (200+ rumoured signals with unknown weights), but the meta-strategy is simple: reverse-engineer Google's incentive. Google earns from ads, so it serves the highest-quality content to keep users coming back. Therefore <strong>genuinely good content is the number-one lever.</strong></li>
+      <li><strong>"AI SEO" is just SEO.</strong> LLMs answer by searching Google-like indexes and pulling listings — rank well organically and you surface in AI answers too.</li>
+    </ul>
+  </div>
+
+  <div class="block reveal" id="keywords">
+    <h2>Keyword research — API-first</h2>
+    <p>Claude doesn't inherently know volume, difficulty or intent, so give it a real data source. <strong>The default is the DataForSEO API</strong> (wired into Claude Code via its MCP server), which lets the AI pull ideas + keyword difficulty + intent + volume/CPC and filter them live — <strong>no manual dashboard export.</strong></p>
+    <ul>
+      <li><strong>Filters:</strong> keyword difficulty (KD) ≤ 30, volume ≥ 100/month, correct intent.</li>
+      <li><strong>Intent split:</strong> informational queries → blog posts ("how much does a plumber cost"); commercial / "money" queries → service pages ("plumbing Toronto"). Find money keywords by high cost-per-click.</li>
+      <li><strong>Skip</strong> terms that are other businesses' names, job-seeker searches, or "start your own X" queries.</li>
+      <li><strong>Also pull</strong> questions, adjacent higher-funnel terms, and a competitor's ranked keywords.</li>
+    </ul>
+    <div class="callout"><p><strong>Fallbacks:</strong> the free Google Ads Keyword Planner API gives volume/CPC but <em>no</em> keyword difficulty; a manual SEMrush export still works but is now the fallback, not the default.</p></div>
+  </div>
+
+  <div class="block reveal" id="blogs">
+    <h2>Tactic 1 — Blog posts at scale (topical authority)</h2>
+    <ul>
+      <li><strong>Target informational keywords</strong> — searchers want to read, not buy.</li>
+      <li><strong>Keyword clusters:</strong> each post targets a root keyword <em>plus</em> many secondary/tertiary keywords on the same page (a single page can rank for 50–100 keywords).</li>
+      <li><strong>Never ship AI slop.</strong> Default AI writing is boring; readers bounce; ranking drops. Inject your voice, humour, opinions, real stats and stories via reference docs the AI reads before writing.</li>
+      <li><strong>Steal the winning format.</strong> Before writing, have the AI analyze the top 3 ranking pages for the keyword and take the average word count, H2 count and image count — that average is the "winning formula" — then write in your voice.</li>
+    </ul>
+  </div>
+
+  <div class="block reveal" id="service">
+    <h2>Tactic 2 — Service pages (money keywords)</h2>
+    <ul>
+      <li><strong>Money keywords</strong> have commercial intent ("plumbing Toronto") — a click likely becomes a customer.</li>
+      <li><strong>The "zipper" = service × city matrix:</strong> pair each service with each city (emergency-plumber-Toronto, drain-cleaning-Toronto…). One page per pair.</li>
+      <li><strong>Be tasteful — don't overdo it.</strong> Service-page content is similar across pages, so hundreds/thousands reads as spam. Keep the set modest.</li>
+      <li><strong>Rising tide lifts all boats:</strong> blog posts build authority; that authority plus internal links (link equity) lifts the service pages — the money pages where people fill the form.</li>
+      <li><strong>Convert, don't just rank.</strong> Ranking gets traffic; a funnel converts it. Find one winning landing-page formula and reuse it on every service page.</li>
+    </ul>
+  </div>
+
+  <div class="block reveal" id="onpage">
+    <h2>On-page SEO (an 80+ signal checklist)</h2>
+    <p>Applied in one pass by the AI <strong>while keeping the voice/humour</strong>: 2–3 external links, 3–5 internal links, primary keyword in the first 100 words, 4–8 questions per post, exactly one H1 (then H2/H3), and a meta title + meta description. Balance matters — over-optimising into dry copy raises bounce and hurts ranking.</p>
+  </div>
+
+  <div class="block reveal" id="technical">
+    <h2>Technical SEO</h2>
+    <ul>
+      <li><strong>Static Site Generation (SSG) is required.</strong> Pizza analogy: SSG = pre-made slice (instant, crawlable); server-side rendering = cook-to-order (slow); client-side rendering = Google gets nothing. Google must crawl a complete page fast or it won't rank.</li>
+      <li><strong>sitemap.xml</strong> — tells Google which pages exist (no sitemap → no indexing).</li>
+      <li><strong>robots.txt</strong> — allow crawling of everything except admin/login.</li>
+      <li><strong>Google Lighthouse 100/100</strong> across SEO, accessibility, best practices, performance. Paste the report into the AI and iterate — performance often needs several passes.</li>
+    </ul>
+  </div>
+
+  <div class="block reveal" id="voice">
+    <h2>Voice reference docs (the cure for AI slop)</h2>
+    <p>Build these once, have every blog prompt read them: <code>voice.md</code>, <code>humor.md</code>, <code>opinions.md</code>, <code>stats.md</code> (real numbers), <code>stories.md</code> (anecdotes). Source them from your own posts, transcripts, emails, or a style you admire. This is the single biggest quality lever after picking the right keywords.</p>
+  </div>
+
+  <div class="block reveal" id="offpage">
+    <h2>Off-page SEO (handle with care)</h2>
+    <div class="callout stop"><span class="lbl">✋ Black-hat kills sites</span><p>PBNs and cheap "$5 for 100 backlinks" are link farms → penalty or ban, often only visible ~3 years later. Avoid.</p></div>
+    <p>Four legitimate methods: <strong>broken-backlink swapping</strong> (offer your page as a replacement for a site's dead links), <strong>guest posting</strong> (search <code>"niche" + "write for us"</code>), <strong>HARO / journalist queries</strong> (answer a reporter → earn a link), and <strong>paid quality backlinks</strong> from reputable domains. Honest take: not required — winning low-competition keywords matters more than chasing links.</p>
+  </div>
+
+  <div class="block reveal" id="automation">
+    <h2>Automating &amp; deploying with Claude Code</h2>
+    <p>Build a crawlable static site, then bottle the whole pipeline into a Claude Code <strong>skill</strong> (<code>/blog</code>, <code>/service</code>) that does keyword discovery itself (query DataForSEO → filter → pick an unused keyword), builds the cluster, pulls royalty-free images, writes in your voice, applies the on-page checklist, reuses the Lighthouse-100 template, and publishes — optionally on a schedule.</p>
+    <div class="callout warn"><span class="lbl">⚠ Ramp, don't dump</span><p>Never publish ~1,000 posts at once — Google flags the spike and may ban the site. Ramp slowly (day 1: 1 post, day 3: 2, day 8: 4…). Automation makes volume trivial, which is exactly why you must pace it.</p></div>
+    <h3>Deploy + the 4 post-deploy steps</h3>
+    <div class="steps">
+      <div class="step"><p><strong>Deploy free</strong> via GitHub → Vercel (or a static host); add a domain.</p></div>
+      <div class="step"><p><strong>Google Business Profile</strong> — free listing; lowest-hanging fruit; powers the local map-pack.</p></div>
+      <div class="step"><p><strong>Google Search Console</strong> — verify the site, submit sitemap.xml, and request indexing of new URLs to go live in ~1 day vs weeks.</p></div>
+      <div class="step"><p><strong>Google Analytics + CRO</strong> — track behaviour, find the winning landing-page formula, apply it everywhere.</p></div>
+    </div>
+  </div>
+
+  <div class="block reveal" id="compliance">
+    <h2>Compliance — narrow scope</h2>
+    <div class="callout warn">
+      <span class="lbl">⚠ Healthcare-advertising note</span>
+      <p>Neither business is a healthcare service — <strong>Little Forest</strong> is a preschool and <strong>Two Doctors</strong> is an aquaponics business — so SEO for either can use the full toolkit; keep claims honest. Singapore's MOH HCSA / SMC ECEG rules bind <em>only</em> content promoting an actual clinical/medical practice or a doctor's identity, which stays factual/educational, human-reviewed and never auto-published.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta-band">
+  <h2>What would you change?</h2>
+  <p>The "content is king / AI SEO = SEO" framing is deliberately simplified — if you think links or UX deserve more weight, say so.</p>
+  <a class="btn btn-primary" href="mailto:info@littleforest.sg?subject=SEO%20playbook%20feedback">Send feedback</a>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <a class="brand" href="index.html" style="color:#fff"><span class="dot"></span> Marketing Playbooks</a>
+      <p style="margin-top:8px;max-width:34ch">A living reference for running Meta, Google Ads and SEO with Claude Code.</p>
+    </div>
+    <div class="foot-links">
+      <a href="meta-ads.html">Meta Ads</a>
+      <a href="google-ads.html">Google Ads</a>
+      <a href="seo.html">SEO</a>
+      <a href="mailto:info@littleforest.sg?subject=Marketing%20Playbooks%20feedback">Feedback</a>
+    </div>
+    <div class="foot-note">Shared privately for review · figures and tactics are self-noted and evolving · not financial or legal advice.</div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
