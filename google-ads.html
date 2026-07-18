@@ -67,7 +67,7 @@
     <ul>
       <li><strong>Profit / return on ad spend (ROAS) is the only metric that matters.</strong> Clicks, CTR and even form-fills can be spam or low quality. Track source-to-payment or you're flying blind.</li>
       <li><strong>Ignore most of what Google tells you to do.</strong> The "optimization score" / Recommendations tab and the account-manager calls are geared to make you spend more, not earn more. Turn off auto-apply recommendations.</li>
-      <li><strong>Search network only</strong> for a small service business — the "garage sale rule": search is the rare good find; Performance Max, Display, Demand Gen and Video are largely junk/accidental-click traffic. (Shopping is for e-commerce.)</li>
+      <li><strong>Search network only</strong> for a small service business — the "garage sale rule": search is the rare good find; Display, Demand Gen and Video are junk/accidental-click traffic for cold local lead gen. <strong>PMax is no longer categorically junk</strong> (2025 added campaign-level negative keywords, brand exclusions, channel reporting) but it only pays once offline/qualified-lead tracking feeds it real signals - without that it chases spam form-fills. Start Search-only; PMax is an optional later layer. (Shopping/PMax suit e-commerce and larger advertisers.)</li>
     </ul>
   </div>
 
@@ -95,11 +95,11 @@
   <div class="block reveal" id="settings">
     <h2>Campaign settings that stop waste</h2>
     <ul>
-      <li><strong>Search network only</strong> (the garage-sale rule above).</li>
+      <li><strong>Search network only</strong> (the garage-sale rule above) — and at campaign creation <strong>untick "Google search partners" and "Google Display Network"</strong> (Google pre-ticks both; partners give no site-level control and ~7% costlier conversions, Display expansion raises CPL for lead gen).</li>
       <li><strong>Location = "presence", not "interest".</strong> The default "interest" shows ads to anyone worldwide merely interested in your city. Also <strong>exclude other countries</strong> to kill VPN/bot clicks. Target ~50 km around the city core (unless customers travel to you).</li>
       <li><strong>Skip audience segmentation</strong> for cold search — don't narrow who can convert. Segmentation is for remarketing only. Include all devices.</li>
       <li><strong>Turn off Google's auto-recommendations.</strong></li>
-      <li><strong>Leave AI Max OFF, disable automatically created assets, no DSA.</strong> From September 2026 Google auto-upgrades campaigns with any of those (or campaign-level broad match) enabled into AI Max - keywordless matching, exactly what this playbook avoids.</li>
+      <li><strong>Leave AI Max OFF, disable text customization (the May 2025 rename of "automatically created assets"), no DSA.</strong> Google auto-upgrades campaigns with text customization or campaign-level broad match into AI Max from September 2026, and remaining DSA campaigns from February 2027, with no opt-out once a trigger setting is on - keywordless matching, exactly what this playbook avoids.</li>
     </ul>
   </div>
 
@@ -107,22 +107,22 @@
     <h2>Lowering cost-per-click</h2>
     <ol>
       <li><strong>Don't rank for bad terms</strong> — with today's loose match types, negative keywords + search-terms mining are the precision instrument; otherwise remove the offending keyword.</li>
-      <li><strong>Raise Quality Score</strong> = expected CTR + ad relevance + landing-page relevance. Higher = cheaper clicks; tightly themed ad groups raise all three.</li>
+      <li><strong>Raise Quality Score</strong> = expected CTR + ad relevance + landing-page experience. The visible 1-10 score is only a diagnostic, but the underlying quality signals price the auction - higher quality = cheaper clicks; tightly themed ad groups raise all three.</li>
     </ol>
     <p><em>One caveat, not a lever:</em> a new account/campaign runs elevated CPCs while smart bidding learns. Don't panic-edit - edits reset the learning.</p>
-    <p><strong>Bid strategy path:</strong> start on Maximize Conversions (optimise for form leads) → graduate to target ROAS only once real paid-customer values flow in and volume supports it (roughly 15+ valued conversions per 30 days). At small budgets, staying on Max Conversions - optionally with a target CPA - is fine.</p>
+    <p><strong>Bid strategy path:</strong> start on Maximize Conversions (optimise for form leads) → graduate to target ROAS only once real paid-customer values flow in and volume supports it (Google's floor is 15 valued conversions per 30 days; 30-50 gives real stability). At small budgets, staying on Max Conversions - optionally with a target CPA - is fine.</p>
     <h3>Negative keywords (two layers)</h3>
     <ul>
       <li><strong>Universal reusable list:</strong> jobs, DIY, schools, training, certification, "free", research, definitions, coupons, existing-customer support.</li>
       <li><strong>Ongoing mining</strong> of the search-terms report to cut money-wasters (real examples: "DJ hiring" = job-board traffic; "wedding DJ Vancouver" = wrong geography — both silently burning budget).</li>
     </ul>
     <h3>Split testing &amp; ad real estate</h3>
-    <p>Responsive search ads (RSAs) are the only search text format (max 3 per ad group) - Google assembles and tests headline/description combinations per query itself, so you test <em>assets and pinning</em>, not hundreds of static ad variants. Run 1-2 RSAs per ad group, <strong>pin the root keyword to headline position 1</strong> (only that pin - fully-pinned RSAs lower Ad Strength), rotate offer assets, and judge via the asset/combination reports. Maximise sitelinks, callouts and structured snippets — bigger ads get more clicks (with enough volume to be meaningful).</p>
+    <p>Responsive search ads (RSAs) are the only search text format (max 3 per ad group) - Google assembles and tests headline/description combinations per query itself, so you test <em>assets and pinning</em>, not hundreds of static ad variants. Run 1-2 RSAs per ad group, <strong>pin the root keyword to headline position 1</strong> (only that pin - heavy pinning lowers Ad Strength, though Ad Strength is a pre-serve diagnostic, not a delivery penalty), rotate offer assets, and judge via the asset/combination reports. Maximise sitelinks, callouts and structured snippets — bigger ads get more clicks (with enough volume to be meaningful).</p>
   </div>
 
   <div class="block reveal" id="remarketing">
     <h2>Cold vs warm — remarketing</h2>
-    <p>Everything above targets cold traffic. At small-business scale the primary warm play is <strong>Customer Match</strong>: upload hashed CRM emails/phones (which the ROAS loop below produces anyway) and bid up those users on search - warmer, higher conversion, worth paying more per click. RLSA (re-serving search ads to past site visitors) needs a 1,000-user list a small local site may never reach, and Similar Audiences were deprecated in 2023 - there's no lookalike expansion on search. Display remarketing is hit-or-miss; only ever use Display for remarketing, never cold.</p>
+    <p>Everything above targets cold traffic. At small-business scale the primary warm play is <strong>Customer Match</strong>: upload hashed CRM emails/phones (which the ROAS loop below produces anyway) - warmer, higher conversion. Tiering note: any policy-compliant account can use lists in <em>observation/exclusion</em> mode (under Smart Bidding that already feeds the algorithm); explicit bid-up <em>targeting</em> needs 90 days of account history plus US$50k lifetime spend, so small accounts get most of the value via observation. RLSA (re-serving search ads to past site visitors) now needs only <strong>100 active users in 30 days</strong> (lowered from 1,000 in 2025) - reachable even for a small local site; Chrome kept third-party cookies (the 2024-2025 reversal), so list attrition now comes from Safari/Firefox tracking prevention, ad blockers and consent rates. Similar Audiences were deprecated in 2023 - there's no lookalike expansion on search. Display remarketing is hit-or-miss; only ever use Display for remarketing, never cold (a conservative house rule for small budgets - industry allows careful cold Display prospecting; we skip it).</p>
   </div>
 
   <div class="block reveal" id="roas">
@@ -132,14 +132,14 @@
       <div class="step"><p><strong>Hidden form fields</strong> on the landing page capture those parameters plus the lead's email/phone.</p></div>
       <div class="step"><p>On submit, the <strong>CRM logs the lead</strong> with its source / keyword / campaign / gclid.</p></div>
       <div class="step"><p>When that lead <strong>pays</strong>, update a dashboard with true revenue per customer → your real ROAS.</p></div>
-      <div class="step"><p><strong>Feed conversions back via Enhanced Conversions for Leads</strong> (hashed email/phone, gclid as supplement) so Google optimises toward actual payers, not a flat assumed value. The old gclid + file import is legacy; since June 15, 2026 API offline-conversion uploads go through the Data Manager API.</p></div>
+      <div class="step"><p><strong>Feed conversions back via Enhanced Conversions for Leads</strong> (hashed email/phone, gclid as supplement) so Google optimises toward actual payers, not a flat assumed value. The old gclid + file import is legacy; since June 15, 2026 new API integrations upload offline conversions through the Data Manager API.</p></div>
     </div>
     <div class="callout"><p>Set this up <em>before</em> spending — without it you cannot judge ROAS.</p></div>
   </div>
 
   <div class="block reveal" id="landing">
     <h2>Landing pages</h2>
-    <p>The second half of the message-match chain. Key levers: message-match the exact search; social proof; a founder video that sells <em>you</em>; the form on the landing page itself (not a secondary page); and <strong>speed-to-lead</strong> — calling within 60 seconds can produce up to 4× more sales versus the ~48-hour average, at zero extra ad spend. Split-test everything; reuse one winning formula across pages.</p>
+    <p>The second half of the message-match chain. Key levers: message-match the exact search; social proof, especially reviews and video testimonials (displaying reviews lifts conversion markedly - Northwestern Spiegel research); a founder video that sells <em>you</em> (a plausible trust tactic worth testing - no research behind it); the form on the landing page itself, not a secondary page (past 3-4 fields, use a multi-step form starting with the easiest question); and <strong>speed-to-lead</strong> — the average business takes ~42-47h to respond (HBR/InsideSales), replying within 5 minutes makes qualifying the lead ~21× likelier than at 30 minutes (MIT/InsideSales), and Velocify's 3.5M-lead data saw ~4× conversion from sub-minute calls — all at zero extra ad spend. Split-test where traffic allows (low-traffic pages can't reach significance on small tweaks - test bold changes only); reuse one winning formula across pages.</p>
   </div>
 
   <div class="block reveal" id="automation">
@@ -159,7 +159,7 @@
 
 <div class="cta-band">
   <h2>Poke holes in it</h2>
-  <p>Especially the "Performance Max is junk" take and the offline-conversion tracking flow — tell me where your experience differs.</p>
+  <p>Especially the "Search-only first, PMax only after real conversion signals" take and the offline-conversion tracking flow — tell me where your experience differs.</p>
   <a class="btn btn-primary" href="mailto:info@littleforest.sg?subject=Google%20Ads%20playbook%20feedback">Send feedback</a>
 </div>
 

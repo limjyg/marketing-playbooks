@@ -65,10 +65,10 @@
   <div class="block reveal" id="philosophy">
     <h2>Philosophy — content is king, rank is money</h2>
     <ul>
-      <li><strong>Why rank matters:</strong> roughly 20-28% of searchers click the #1 organic result (markedly less when an AI Overview sits above it), ~12% the second, dropping steeply after. Higher rank → more clicks → more customers - just with 2026-sized numbers.</li>
-      <li><strong>The zero-click reality:</strong> about two-thirds of searches now end with no click at all (~83% when an AI Overview appears) - and AI Overviews sit on exactly the informational queries blog posts target. Blog posts still pay: they build topical authority that lifts the money pages, and they earn citations in AI answers. <strong>Judge SEO on money-page conversions and citations, not blog sessions.</strong></li>
-      <li><strong>SEO is a black box</strong> (200+ rumoured signals with unknown weights), but the meta-strategy is simple: reverse-engineer Google's incentive. Google earns from ads, so it serves the highest-quality content to keep users coming back. Therefore <strong>genuinely good content is the number-one lever.</strong></li>
-      <li><strong>"AI SEO" splits in two.</strong> For Google's AI features, standard SEO is officially sufficient - no <code>llms.txt</code> or special files needed (skip that cargo cult). For ChatGPT, citations track <em>Bing</em>, not Google - so also verify the site in Bing Webmaster Tools.</li>
+      <li><strong>Why rank matters:</strong> roughly 19-28% of searchers click the #1 organic result on a traditional SERP (Backlinko 27.6%; GrowthSRC 19% post-AI-Overviews), ~12% the second, dropping steeply after - and an AI Overview above it cuts #1's clicks by roughly a third to a half (Ahrefs). Higher rank → more clicks → more customers - just with 2026-sized numbers.</li>
+      <li><strong>The zero-click reality:</strong> about two-thirds of searches now end with no click at all (68% in early 2026 - SparkToro/Similarweb; when an AI summary appears, clicks roughly halve - Pew) - and AI Overviews hit the informational queries blog posts target hardest, though they're expanding into commercial queries too. Blog posts still pay: they build topical authority that lifts the money pages, and they earn citations in AI answers (AI-referred visitors convert at multiples of organic). <strong>Judge SEO on money-page conversions and citations, not blog sessions.</strong></li>
+      <li><strong>SEO is less of a black box than it was:</strong> the DOJ trial and the 2024 API-docs leak confirmed Google re-ranks with aggregated click-satisfaction data (Navboost) - your GA bounce rate isn't a ranking factor, but whether searchers click your result and stay effectively is. The meta-strategy stays simple: reverse-engineer Google's incentive. Google earns from ads, so it serves the highest-quality content to keep users coming back. Therefore <strong>genuinely good content is the number-one lever.</strong></li>
+      <li><strong>"AI SEO" splits in two.</strong> For Google's AI features, standard SEO is officially sufficient - no <code>llms.txt</code> or special files needed (skip that cargo cult). For ChatGPT, the early hard Bing dependence has faded - OpenAI now blends its own index with licensed data - so the levers are: allow OAI-SearchBot / ChatGPT-User in robots.txt and at the CDN (Cloudflare blocks AI crawlers by default since Jul 2025), and still verify the site in Bing Webmaster Tools (a cheap win).</li>
     </ul>
   </div>
 
@@ -88,9 +88,9 @@
     <h2>Tactic 1 — Blog posts at scale (topical authority)</h2>
     <ul>
       <li><strong>Target informational keywords</strong> — searchers want to read, not buy.</li>
-      <li><strong>Keyword clusters:</strong> each post targets a root keyword <em>plus</em> many secondary/tertiary keywords on the same page (a single page can rank for 50–100 keywords).</li>
+      <li><strong>Keyword clusters:</strong> each post targets a root keyword <em>plus</em> many secondary/tertiary keywords on the same page - top pages typically rank for hundreds of related queries (Ahrefs found the average #1 page ranks top-10 for ~1,000 others).</li>
       <li><strong>Never ship AI slop.</strong> Default AI writing is boring; readers bounce; ranking drops. Inject your voice, humour, opinions, real stats and stories via reference docs the AI reads before writing. Google's <strong>scaled content abuse</strong> policy (enforced algorithmically through the 2025-2026 core/spam updates) punishes mass-produced, unreviewed pages regardless of who made them - human-edited, voice-injected AI content is exactly what survived those updates.</li>
-      <li><strong>Steal the winning format.</strong> Before writing, have the AI analyze the top 3 ranking pages for the keyword and take the average word count, H2 count and image count — that average is the "winning formula" — then write in your voice.</li>
+      <li><strong>Steal the winning format.</strong> Before writing, have the AI analyze the top 3 ranking pages for the keyword to match search intent, content format/angle and topic coverage (their headings are the best proxy); use their length only as a rough scope guide - word count is not a ranking factor (Google) — then generate the structure and write in your voice.</li>
       <li><strong>Images:</strong> prefer real business photos (generic stock is itself a genericness signal); Pexels stock as fallback only.</li>
     </ul>
   </div>
@@ -109,16 +109,16 @@
 
   <div class="block reveal" id="onpage">
     <h2>On-page SEO (an 80+ signal checklist)</h2>
-    <p>Applied in one pass by the AI <strong>while keeping the voice/humour</strong>: 2–3 external links, 3–5 internal links, primary keyword in the first 100 words, 4–8 questions per post, exactly one H1 (then H2/H3), and a meta title + meta description. Balance matters — over-optimising into dry copy raises bounce and hurts ranking.</p>
+    <p>Applied in one pass by the AI <strong>while keeping the voice/humour</strong>. Core signals, honestly weighted: a strong <strong>title tag</strong> (real ranking input) + meta description (CTR only, not ranking); state the primary keyword early for clarity (community heuristic, not a Google rule); one clear H1 as a convention (Google is fine with more - it's for accessibility, not ranking); internal links wherever contextually relevant; external links when they genuinely help the reader (not a ranking factor); and answer the real questions searchers ask (People Also Ask) rather than hitting a fixed quota. Balance matters — over-optimising into dry copy raises bounce, and Google's confirmed click-satisfaction signals mean bored readers really do cost rankings.</p>
   </div>
 
   <div class="block reveal" id="technical">
     <h2>Technical SEO</h2>
     <ul>
-      <li><strong>Static Site Generation (SSG) is required.</strong> Pizza analogy: SSG = pre-made slice (instant, crawlable); server-side rendering = cook-to-order (slow); client-side rendering = Googlebot <em>can</em> render it, but slowly (render queue, wasted crawl budget) - and most AI crawlers don't execute JavaScript at all, which is now the stronger reason to insist on SSG.</li>
+      <li><strong>Static Site Generation (SSG) is required</strong> - but for the right reasons: Googlebot renders JavaScript reliably now (median delay seconds-to-minutes, not weeks - Vercel/MERJ) and SSR is fully crawlable too. SSG wins on speed/Core Web Vitals and simplicity - and most AI crawlers (GPTBot, ClaudeBot, PerplexityBot) don't execute JavaScript at all, which in 2026 is the decisive reason to insist on pre-rendered HTML.</li>
       <li><strong>sitemap.xml</strong> — tells Google which pages exist; aids discovery and is best practice, though Google also discovers via links, so it's not a literal precondition for indexing.</li>
-      <li><strong>robots.txt</strong> — allow crawling of everything except admin/login.</li>
-      <li><strong>Google Lighthouse 100/100</strong> across SEO, accessibility, best practices, performance. Paste the report into the AI and iterate — performance often needs several passes. Note Lighthouse is lab data; rankings use field Core Web Vitals (LCP &lt; 2.5s, INP &lt; 200ms, CLS &lt; 0.1), which Lighthouse can't fully measure - 100/100 is an engineering target, not a ranking guarantee.</li>
+      <li><strong>robots.txt</strong> — allow crawling of everything except admin/login (crawl control only - a blocked URL can still get indexed if linked; use noindex to keep a page out).</li>
+      <li><strong>Google Lighthouse 100/100</strong> across SEO, accessibility, best practices, performance. Paste the report into the AI and iterate — performance often needs several passes. Note Lighthouse is lab data; rankings use field Core Web Vitals (LCP &lt; 2.5s, INP &lt; 200ms, CLS &lt; 0.1), which Lighthouse can't fully measure - once field CWV are in the "good" range, further score-chasing has little SEO return. 100/100 is an engineering target, not a ranking guarantee.</li>
     </ul>
   </div>
 
@@ -129,8 +129,8 @@
 
   <div class="block reveal" id="offpage">
     <h2>Off-page SEO (handle with care)</h2>
-    <div class="callout stop"><span class="lbl">✋ Black-hat kills sites</span><p>PBNs and cheap "$5 for 100 backlinks" are link farms → penalty or ban, often only visible ~3 years later. Avoid.</p></div>
-    <p>Four legitimate methods: <strong>broken-backlink swapping</strong> (find a site's dead links via the DataForSEO Backlinks API and offer your page as the replacement), <strong>guest posting</strong> (search <code>"niche" + "write for us"</code>), <strong>journalist queries</strong> (answer a reporter → earn a link; HARO itself shut down in Dec 2024 - the current stack is Source of Sources (free), Qwoted, and Featured, the relaunched HARO brand), and <strong>paid quality backlinks</strong> from reputable domains (riskier now under Google's site reputation abuse enforcement - placements must justify themselves editorially, not just carry a link). Honest take: not required — winning low-competition keywords matters more than chasing links.</p>
+    <div class="callout stop"><span class="lbl">✋ Black-hat is wasted money at best</span><p>PBNs and cheap "$5 for 100 backlinks" violate Google's link-spam policy; the default outcome now is SpamBrain quietly nullifying the links (you paid for nothing, and any rankings they propped up collapse when detection catches up), with manual actions still hitting active buyers. Avoid.</p></div>
+    <p>Four legitimate methods: <strong>broken-backlink swapping</strong> (find a site's dead links via the DataForSEO Backlinks API and offer your page as the replacement), <strong>guest posting</strong> (search <code>"niche" + "write for us"</code> - write for the audience, not the link: mass guest-posting with keyword-rich links violates the link-spam policy), <strong>journalist queries</strong> (answer a reporter → earn a link; HARO's Connectively shut down Dec 2024 - the current stack is Source of Sources (free, by HARO's founder), HARO relaunched under Featured (Apr 2025), Qwoted, and #JournoRequest (UK-heavy, partly on Bluesky now)), and <strong>paid placements - know the real risk:</strong> buying links that pass ranking credit violates the link-spam policy outright (rel=sponsored kills the SEO value), and the separate site-reputation-abuse crackdown (manual penalties on big publishers since Nov 2024 - still manual as of 2026, not algorithmic) has made publishers warier of hosting paid content. Backlinks pass authority, but Google says links are no longer a top-3 signal. Honest take: not required — for a local site on low-competition keywords, content + Google Business Profile + reviews carry you; backlinks are a bonus, not a prerequisite.</p>
   </div>
 
   <div class="block reveal" id="automation">
@@ -141,7 +141,7 @@
     <div class="steps">
       <div class="step"><p><strong>Deploy free</strong> via GitHub → Vercel (or a static host); add a domain.</p></div>
       <div class="step"><p><strong>Google Business Profile</strong> — free listing; lowest-hanging fruit; powers the local map-pack.</p></div>
-      <div class="step"><p><strong>Google Search Console</strong> — verify the site, submit sitemap.xml, and request indexing of new URLs to go live in ~1 day vs weeks. Also verify in Bing Webmaster Tools (one-click import from GSC) - ChatGPT citations track Bing's index, so this is the free ticket into AI answers.</p></div>
+      <div class="step"><p><strong>Google Search Console</strong> — verify the site, submit sitemap.xml, and request indexing of new URLs - often indexed within a day or two on a healthy site, though never guaranteed (~10 requests/day unofficial quota). Also verify in Bing Webmaster Tools (one-click import from GSC) - ChatGPT's Bing dependence has faded, but Bing indexing is still a cheap AI-visibility win.</p></div>
       <div class="step"><p><strong>Google Analytics + CRO</strong> — track behaviour, find the winning landing-page formula, apply it everywhere.</p></div>
     </div>
   </div>
