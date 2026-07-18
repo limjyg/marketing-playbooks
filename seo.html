@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SEO: Blog Scale + Service Pages — Marketing Playbooks</title>
-<meta name="description" content="A content-first SEO playbook: genuinely good voice-driven blog posts build authority that lifts money-keyword service pages, on a crawlable, Lighthouse-100 site — with keyword research and publishing automated through Claude Code." />
+<meta name="description" content="A content-first SEO playbook: genuinely good voice-driven blog posts build authority that lifts money-keyword service pages, on a crawlable, Lighthouse-100 site — with keyword research and drafting automated through Claude Code, and publishing kept human." />
 <link rel="canonical" href="https://limjyg.github.io/marketing-playbooks/seo.html" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="SEO: Blog Posts at Scale + Service Pages" />
@@ -65,9 +65,10 @@
   <div class="block reveal" id="philosophy">
     <h2>Philosophy — content is king, rank is money</h2>
     <ul>
-      <li><strong>Why rank matters:</strong> ~40% of searchers click the #1 organic result, ~20% the second, dropping steeply after. Higher rank → more clicks → more customers.</li>
+      <li><strong>Why rank matters:</strong> roughly 20-28% of searchers click the #1 organic result (markedly less when an AI Overview sits above it), ~12% the second, dropping steeply after. Higher rank → more clicks → more customers - just with 2026-sized numbers.</li>
+      <li><strong>The zero-click reality:</strong> about two-thirds of searches now end with no click at all (~83% when an AI Overview appears) - and AI Overviews sit on exactly the informational queries blog posts target. Blog posts still pay: they build topical authority that lifts the money pages, and they earn citations in AI answers. <strong>Judge SEO on money-page conversions and citations, not blog sessions.</strong></li>
       <li><strong>SEO is a black box</strong> (200+ rumoured signals with unknown weights), but the meta-strategy is simple: reverse-engineer Google's incentive. Google earns from ads, so it serves the highest-quality content to keep users coming back. Therefore <strong>genuinely good content is the number-one lever.</strong></li>
-      <li><strong>"AI SEO" is just SEO.</strong> LLMs answer by searching Google-like indexes and pulling listings — rank well organically and you surface in AI answers too.</li>
+      <li><strong>"AI SEO" splits in two.</strong> For Google's AI features, standard SEO is officially sufficient - no <code>llms.txt</code> or special files needed (skip that cargo cult). For ChatGPT, citations track <em>Bing</em>, not Google - so also verify the site in Bing Webmaster Tools.</li>
     </ul>
   </div>
 
@@ -75,7 +76,7 @@
     <h2>Keyword research — API-first</h2>
     <p>Claude doesn't inherently know volume, difficulty or intent, so give it a real data source. <strong>The default is the DataForSEO API</strong> (wired into Claude Code via its MCP server), which lets the AI pull ideas + keyword difficulty + intent + volume/CPC and filter them live — <strong>no manual dashboard export.</strong></p>
     <ul>
-      <li><strong>Filters:</strong> keyword difficulty (KD) ≤ 30, volume ≥ 100/month, correct intent.</li>
+      <li><strong>Filters:</strong> keyword difficulty (KD) ≤ 30 and correct intent; volume ≥ 100/month for informational/blog keywords, but drop the floor for local commercial keywords (≥ 10-20, or any volume with CPC &gt; 0) - Singapore-local money terms often run 10-90 searches/month and are still the best keywords you can own.</li>
       <li><strong>Intent split:</strong> informational queries → blog posts ("how much does a plumber cost"); commercial / "money" queries → service pages ("plumbing Toronto"). Find money keywords by high cost-per-click.</li>
       <li><strong>Skip</strong> terms that are other businesses' names, job-seeker searches, or "start your own X" queries.</li>
       <li><strong>Also pull</strong> questions, adjacent higher-funnel terms, and a competitor's ranked keywords.</li>
@@ -88,8 +89,9 @@
     <ul>
       <li><strong>Target informational keywords</strong> — searchers want to read, not buy.</li>
       <li><strong>Keyword clusters:</strong> each post targets a root keyword <em>plus</em> many secondary/tertiary keywords on the same page (a single page can rank for 50–100 keywords).</li>
-      <li><strong>Never ship AI slop.</strong> Default AI writing is boring; readers bounce; ranking drops. Inject your voice, humour, opinions, real stats and stories via reference docs the AI reads before writing.</li>
+      <li><strong>Never ship AI slop.</strong> Default AI writing is boring; readers bounce; ranking drops. Inject your voice, humour, opinions, real stats and stories via reference docs the AI reads before writing. Google's <strong>scaled content abuse</strong> policy (enforced algorithmically through the 2025-2026 core/spam updates) punishes mass-produced, unreviewed pages regardless of who made them - human-edited, voice-injected AI content is exactly what survived those updates.</li>
       <li><strong>Steal the winning format.</strong> Before writing, have the AI analyze the top 3 ranking pages for the keyword and take the average word count, H2 count and image count — that average is the "winning formula" — then write in your voice.</li>
+      <li><strong>Images:</strong> prefer real business photos (generic stock is itself a genericness signal); Pexels stock as fallback only.</li>
     </ul>
   </div>
 
@@ -98,7 +100,8 @@
     <ul>
       <li><strong>Money keywords</strong> have commercial intent ("plumbing Toronto") — a click likely becomes a customer.</li>
       <li><strong>The "zipper" = service × city matrix:</strong> pair each service with each city (emergency-plumber-Toronto, drain-cleaning-Toronto…). One page per pair.</li>
-      <li><strong>Be tasteful — don't overdo it.</strong> Service-page content is similar across pages, so hundreds/thousands reads as spam. Keep the set modest.</li>
+      <li><strong>Singapore translation:</strong> for a single-city business the zipper is service × neighbourhood (preschool × Bukit Timah / Clementi / …) - realistically 5-20 genuinely local pages, each with real local substance (distance, nearest MRT, centre-specific details).</li>
+      <li><strong>Doorway-page guardrail - don't overdo it.</strong> Near-identical "service in city" pages are Google's textbook example of doorway pages / scaled content abuse, and 2025-2026 enforcement hits them algorithmically. Each page must be majority-unique with real local content; keep the set modest.</li>
       <li><strong>Rising tide lifts all boats:</strong> blog posts build authority; that authority plus internal links (link equity) lifts the service pages — the money pages where people fill the form.</li>
       <li><strong>Convert, don't just rank.</strong> Ranking gets traffic; a funnel converts it. Find one winning landing-page formula and reuse it on every service page.</li>
     </ul>
@@ -112,10 +115,10 @@
   <div class="block reveal" id="technical">
     <h2>Technical SEO</h2>
     <ul>
-      <li><strong>Static Site Generation (SSG) is required.</strong> Pizza analogy: SSG = pre-made slice (instant, crawlable); server-side rendering = cook-to-order (slow); client-side rendering = Google gets nothing. Google must crawl a complete page fast or it won't rank.</li>
-      <li><strong>sitemap.xml</strong> — tells Google which pages exist (no sitemap → no indexing).</li>
+      <li><strong>Static Site Generation (SSG) is required.</strong> Pizza analogy: SSG = pre-made slice (instant, crawlable); server-side rendering = cook-to-order (slow); client-side rendering = Googlebot <em>can</em> render it, but slowly (render queue, wasted crawl budget) - and most AI crawlers don't execute JavaScript at all, which is now the stronger reason to insist on SSG.</li>
+      <li><strong>sitemap.xml</strong> — tells Google which pages exist; aids discovery and is best practice, though Google also discovers via links, so it's not a literal precondition for indexing.</li>
       <li><strong>robots.txt</strong> — allow crawling of everything except admin/login.</li>
-      <li><strong>Google Lighthouse 100/100</strong> across SEO, accessibility, best practices, performance. Paste the report into the AI and iterate — performance often needs several passes.</li>
+      <li><strong>Google Lighthouse 100/100</strong> across SEO, accessibility, best practices, performance. Paste the report into the AI and iterate — performance often needs several passes. Note Lighthouse is lab data; rankings use field Core Web Vitals (LCP &lt; 2.5s, INP &lt; 200ms, CLS &lt; 0.1), which Lighthouse can't fully measure - 100/100 is an engineering target, not a ranking guarantee.</li>
     </ul>
   </div>
 
@@ -127,18 +130,18 @@
   <div class="block reveal" id="offpage">
     <h2>Off-page SEO (handle with care)</h2>
     <div class="callout stop"><span class="lbl">✋ Black-hat kills sites</span><p>PBNs and cheap "$5 for 100 backlinks" are link farms → penalty or ban, often only visible ~3 years later. Avoid.</p></div>
-    <p>Four legitimate methods: <strong>broken-backlink swapping</strong> (offer your page as a replacement for a site's dead links), <strong>guest posting</strong> (search <code>"niche" + "write for us"</code>), <strong>HARO / journalist queries</strong> (answer a reporter → earn a link), and <strong>paid quality backlinks</strong> from reputable domains. Honest take: not required — winning low-competition keywords matters more than chasing links.</p>
+    <p>Four legitimate methods: <strong>broken-backlink swapping</strong> (find a site's dead links via the DataForSEO Backlinks API and offer your page as the replacement), <strong>guest posting</strong> (search <code>"niche" + "write for us"</code>), <strong>journalist queries</strong> (answer a reporter → earn a link; HARO itself shut down in Dec 2024 - the current stack is Source of Sources (free), Qwoted, and Featured, the relaunched HARO brand), and <strong>paid quality backlinks</strong> from reputable domains (riskier now under Google's site reputation abuse enforcement - placements must justify themselves editorially, not just carry a link). Honest take: not required — winning low-competition keywords matters more than chasing links.</p>
   </div>
 
   <div class="block reveal" id="automation">
     <h2>Automating &amp; deploying with Claude Code</h2>
-    <p>Build a crawlable static site, then bottle the whole pipeline into a Claude Code <strong>skill</strong> (<code>/blog</code>, <code>/service</code>) that does keyword discovery itself (query DataForSEO → filter → pick an unused keyword), builds the cluster, pulls royalty-free images, writes in your voice, applies the on-page checklist, reuses the Lighthouse-100 template, and publishes — optionally on a schedule.</p>
-    <div class="callout warn"><span class="lbl">⚠ Ramp, don't dump</span><p>Never publish ~1,000 posts at once — Google flags the spike and may ban the site. Ramp slowly (day 1: 1 post, day 3: 2, day 8: 4…). Automation makes volume trivial, which is exactly why you must pace it.</p></div>
+    <p>Build a crawlable static site, then bottle the whole pipeline into a Claude Code <strong>skill</strong> (<code>/blog</code>, <code>/service</code>) that does keyword discovery itself (query DataForSEO → filter → pick an unused keyword), builds the cluster, adds images (real business photos first, Pexels as fallback), writes in your voice, applies the on-page checklist, and reuses the Lighthouse-100 template. <strong>The pipeline ends at a reviewed draft, not a live page - publishing is the human step.</strong> Review each draft for accuracy, brand and that it's actually good; that review step is the moat.</p>
+    <div class="callout warn"><span class="lbl">⚠ Ramp, don't dump - for the right reason</span><p>Publishing velocity itself is not penalised (Google has said even ~100k pages at once is fine if the pages are good); what the scaled content abuse policy punishes is unreviewed machine-made volume. The real throttle is review capacity: publish only as fast as you can genuinely edit and fact-check - a few posts a week, growing over time.</p></div>
     <h3>Deploy + the 4 post-deploy steps</h3>
     <div class="steps">
       <div class="step"><p><strong>Deploy free</strong> via GitHub → Vercel (or a static host); add a domain.</p></div>
       <div class="step"><p><strong>Google Business Profile</strong> — free listing; lowest-hanging fruit; powers the local map-pack.</p></div>
-      <div class="step"><p><strong>Google Search Console</strong> — verify the site, submit sitemap.xml, and request indexing of new URLs to go live in ~1 day vs weeks.</p></div>
+      <div class="step"><p><strong>Google Search Console</strong> — verify the site, submit sitemap.xml, and request indexing of new URLs to go live in ~1 day vs weeks. Also verify in Bing Webmaster Tools (one-click import from GSC) - ChatGPT citations track Bing's index, so this is the free ticket into AI answers.</p></div>
       <div class="step"><p><strong>Google Analytics + CRO</strong> — track behaviour, find the winning landing-page formula, apply it everywhere.</p></div>
     </div>
   </div>
@@ -155,7 +158,7 @@
 
 <div class="cta-band">
   <h2>What would you change?</h2>
-  <p>The "content is king / AI SEO = SEO" framing is deliberately simplified — if you think links or UX deserve more weight, say so.</p>
+  <p>The "content is king" framing is deliberately simplified — if you think links, UX or the AI-search shift deserve more weight, say so.</p>
   <a class="btn btn-primary" href="mailto:info@littleforest.sg?subject=SEO%20playbook%20feedback">Send feedback</a>
 </div>
 

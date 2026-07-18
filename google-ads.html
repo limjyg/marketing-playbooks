@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Google Ads Winning Strategy — Marketing Playbooks</title>
-<meta name="description" content="A profit-first Google Ads playbook for service businesses: single keyword ad groups, phrase match, negative-keyword hygiene, quality score, presence targeting, and closed-loop ROAS tracking." />
+<meta name="description" content="A profit-first Google Ads playbook for service businesses: tightly themed ad groups, intent-based phrase match, negative-keyword hygiene, quality score, presence targeting, and closed-loop ROAS tracking." />
 <link rel="canonical" href="https://limjyg.github.io/marketing-playbooks/google-ads.html" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Google Ads Winning Strategy" />
-<meta property="og:description" content="One keyword, one ad, one landing page — and measure actual profit, not clicks." />
+<meta property="og:description" content="One search theme, one tailored ad, one landing page — and measure actual profit, not clicks." />
 <meta property="og:url" content="https://limjyg.github.io/marketing-playbooks/google-ads.html" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
@@ -37,7 +37,7 @@
     <div class="crumb"><a href="index.html">Playbooks</a> / Google Ads</div>
     <span class="pill"><span class="d"></span> Paid search</span>
     <h1 style="margin-top:16px">Google Ads Winning Strategy</h1>
-    <p class="one-liner">Win on search by making one keyword → one ad → one landing page match perfectly, spending only on buyer-intent terms, ruthlessly excluding waste, and optimising for actual paid-customer profit — not clicks.</p>
+    <p class="one-liner">Win on search by making one search theme → one tailored ad → one landing page match perfectly, spending only on buyer-intent terms, ruthlessly excluding waste, and optimising for actual paid-customer profit — not clicks.</p>
   </div>
 </section>
 
@@ -50,7 +50,7 @@
       <ol>
         <li><a href="#philosophy">Philosophy</a></li>
         <li><a href="#keywords">Keywords</a></li>
-        <li><a href="#skags">Single keyword ad groups</a></li>
+        <li><a href="#stags">Tightly themed ad groups</a></li>
         <li><a href="#settings">Campaign settings</a></li>
         <li><a href="#cpc">Lowering cost-per-click</a></li>
         <li><a href="#remarketing">Cold vs warm</a></li>
@@ -75,20 +75,21 @@
     <h2>Keywords — buyer intent only</h2>
     <p>A "keyword" is the whole search phrase, not one word. Match types, via a bullseye:</p>
     <ul>
-      <li><strong>Broad match — avoid.</strong> Google's ML pulls in junk ("plumber salary", "DIY clogged drain").</li>
-      <li><strong>Phrase match — the winner.</strong> The search must <em>contain</em> your phrase, capturing the thousand ways people phrase the same intent.</li>
-      <li><strong>Exact match — too narrow.</strong> Few people type the exact phrase.</li>
+      <li><strong>Broad match — avoid.</strong> Google's ML pulls in junk ("plumber salary", "DIY clogged drain"). And never enable the <em>campaign-level</em> broad match setting.</li>
+      <li><strong>Phrase match — still the default for control</strong>, but it's now <em>intent-based</em>, not containment: "kitchen remodeling" can match "redo my kitchen". Precision comes from negatives and search-terms mining, not from match type.</li>
+      <li><strong>Exact match — reserve</strong> for your few highest-value terms.</li>
     </ul>
     <p>Pull the data by <strong>API — bypassing the manual Keyword Planner dashboard.</strong> The default is the <strong>DataForSEO API</strong> (wired into Claude Code via its MCP server); its Keywords Data endpoint is Google-Ads-sourced — the same volume, CPC and competition numbers Keyword Planner shows — so the AI researches and filters live. Cast wide, then narrow to your city (the default is the whole country = wasted spend). Keep buyer-intent terms ("emergency X near me"); drop jobs, courses, DIY, equipment/supply, and competitor brand searches. Multiply services by cities in a <strong>city × service matrix</strong>, dropping tiny areas with no volume.</p>
     <div class="callout"><p><strong>Free alternatives:</strong> the Google Ads Keyword Planner API (you already have the OAuth for it from the automation step), or the manual Keyword Planner dashboard as a last resort.</p></div>
   </div>
 
-  <div class="block reveal" id="skags">
-    <h2>Single Keyword Ad Groups (SKAGs) — the core tactic</h2>
+  <div class="block reveal" id="stags">
+    <h2>Tightly Themed Ad Groups (STAGs) — the core tactic</h2>
     <div class="callout rule">
-      <p><strong>One search term → one tailored ad → one tailored landing page.</strong> The search must match the ad must match the landing page must match the email and the sales call — one uniform experience end to end.</p>
+      <p><strong>One search theme → one tailored ad → one tailored landing page.</strong> The search must match the ad must match the landing page must match the email and the sales call — one uniform experience end to end.</p>
     </div>
-    <p>Most competitors run one generic ad against 50 keywords, so 49/50 times the ad is wrong. SKAGs fix that and, by design, raise Quality Score.</p>
+    <p>Each ad group holds one tight theme: <strong>3-10 same-intent keywords</strong> (e.g. "emergency plumber" / "24 hour plumber" / "urgent plumber near me") with 1-2 responsive search ads. Why not one-keyword groups (SKAGs) anymore? Intent-based phrase match means a single keyword already matches a cloud of query variants - the 1:1 keyword-to-ad precision they promised no longer exists - and one-keyword groups starve Smart Bidding of conversion data. Reserve one-keyword isolation for the 2-3 highest-value terms only; negatives do the fine-grained precision work.</p>
+    <p>Most competitors run one generic ad against 50 keywords, so most of the time the ad is wrong. Tight themes keep the ad right and, by design, raise Quality Score.</p>
   </div>
 
   <div class="block reveal" id="settings">
@@ -98,51 +99,52 @@
       <li><strong>Location = "presence", not "interest".</strong> The default "interest" shows ads to anyone worldwide merely interested in your city. Also <strong>exclude other countries</strong> to kill VPN/bot clicks. Target ~50 km around the city core (unless customers travel to you).</li>
       <li><strong>Skip audience segmentation</strong> for cold search — don't narrow who can convert. Segmentation is for remarketing only. Include all devices.</li>
       <li><strong>Turn off Google's auto-recommendations.</strong></li>
+      <li><strong>Leave AI Max OFF, disable automatically created assets, no DSA.</strong> From September 2026 Google auto-upgrades campaigns with any of those (or campaign-level broad match) enabled into AI Max - keywordless matching, exactly what this playbook avoids.</li>
     </ul>
   </div>
 
   <div class="block reveal" id="cpc">
     <h2>Lowering cost-per-click</h2>
     <ol>
-      <li><strong>Smart-bidding warm-up</strong> — a new account needs time for Google to learn.</li>
-      <li><strong>Don't rank for bad terms</strong> — SKAGs largely solve this; otherwise remove the offending keyword.</li>
-      <li><strong>Raise Quality Score</strong> = expected CTR + ad relevance + landing-page relevance. Higher = cheaper clicks; SKAGs raise all three.</li>
+      <li><strong>Don't rank for bad terms</strong> — with today's loose match types, negative keywords + search-terms mining are the precision instrument; otherwise remove the offending keyword.</li>
+      <li><strong>Raise Quality Score</strong> = expected CTR + ad relevance + landing-page relevance. Higher = cheaper clicks; tightly themed ad groups raise all three.</li>
     </ol>
-    <p><strong>Bid strategy path:</strong> start on Maximize Conversions (optimise for form leads) → graduate to target ROAS once you've fed in real paid-customer data.</p>
+    <p><em>One caveat, not a lever:</em> a new account/campaign runs elevated CPCs while smart bidding learns. Don't panic-edit - edits reset the learning.</p>
+    <p><strong>Bid strategy path:</strong> start on Maximize Conversions (optimise for form leads) → graduate to target ROAS only once real paid-customer values flow in and volume supports it (roughly 15+ valued conversions per 30 days). At small budgets, staying on Max Conversions - optionally with a target CPA - is fine.</p>
     <h3>Negative keywords (two layers)</h3>
     <ul>
       <li><strong>Universal reusable list:</strong> jobs, DIY, schools, training, certification, "free", research, definitions, coupons, existing-customer support.</li>
       <li><strong>Ongoing mining</strong> of the search-terms report to cut money-wasters (real examples: "DJ hiring" = job-board traffic; "wedding DJ Vancouver" = wrong geography — both silently burning budget).</li>
     </ul>
     <h3>Split testing &amp; ad real estate</h3>
-    <p>Test dozens/hundreds of ad variants, find the one outlier, run it for years. <strong>Pin the root keyword to headline position 1</strong>; let offers rotate. Maximise sitelinks, callouts and structured snippets — bigger ads get more clicks (with enough volume to be meaningful).</p>
+    <p>Responsive search ads (RSAs) are the only search text format (max 3 per ad group) - Google assembles and tests headline/description combinations per query itself, so you test <em>assets and pinning</em>, not hundreds of static ad variants. Run 1-2 RSAs per ad group, <strong>pin the root keyword to headline position 1</strong> (only that pin - fully-pinned RSAs lower Ad Strength), rotate offer assets, and judge via the asset/combination reports. Maximise sitelinks, callouts and structured snippets — bigger ads get more clicks (with enough volume to be meaningful).</p>
   </div>
 
   <div class="block reveal" id="remarketing">
     <h2>Cold vs warm — remarketing</h2>
-    <p>Everything above targets cold traffic. Add a Google tag to build an audience of past visitors, then <strong>re-serve them search ads (RLSA)</strong> — warmer, higher conversion, worth paying more per click. Display remarketing is hit-or-miss; only ever use Display for remarketing, never cold.</p>
+    <p>Everything above targets cold traffic. At small-business scale the primary warm play is <strong>Customer Match</strong>: upload hashed CRM emails/phones (which the ROAS loop below produces anyway) and bid up those users on search - warmer, higher conversion, worth paying more per click. RLSA (re-serving search ads to past site visitors) needs a 1,000-user list a small local site may never reach, and Similar Audiences were deprecated in 2023 - there's no lookalike expansion on search. Display remarketing is hit-or-miss; only ever use Display for remarketing, never cold.</p>
   </div>
 
   <div class="block reveal" id="roas">
     <h2>Closed-loop ROAS tracking — the real payoff</h2>
     <div class="steps">
-      <div class="step"><p><strong>URL parameters</strong> carry context per click: term (keyword), campaign, gclid (Google click ID), source, medium.</p></div>
-      <div class="step"><p><strong>Hidden form fields</strong> on the landing page capture those parameters.</p></div>
+      <div class="step"><p><strong>Auto-tagging + ValueTrack parameters</strong> carry context per click: keep auto-tagging ON (Google appends the gclid automatically - don't hand-build it) and add ValueTrack params for keyword, campaign, source, medium.</p></div>
+      <div class="step"><p><strong>Hidden form fields</strong> on the landing page capture those parameters plus the lead's email/phone.</p></div>
       <div class="step"><p>On submit, the <strong>CRM logs the lead</strong> with its source / keyword / campaign / gclid.</p></div>
       <div class="step"><p>When that lead <strong>pays</strong>, update a dashboard with true revenue per customer → your real ROAS.</p></div>
-      <div class="step"><p><strong>Upload conversions back into Google Ads</strong> so it optimises bids toward keywords that produce actual payers, not a flat assumed value.</p></div>
+      <div class="step"><p><strong>Feed conversions back via Enhanced Conversions for Leads</strong> (hashed email/phone, gclid as supplement) so Google optimises toward actual payers, not a flat assumed value. The old gclid + file import is legacy; since June 15, 2026 API offline-conversion uploads go through the Data Manager API.</p></div>
     </div>
     <div class="callout"><p>Set this up <em>before</em> spending — without it you cannot judge ROAS.</p></div>
   </div>
 
   <div class="block reveal" id="landing">
     <h2>Landing pages</h2>
-    <p>The second half of the SKAG match. Key levers: message-match the exact search; social proof; a founder video that sells <em>you</em>; the form on the landing page itself (not a secondary page); and <strong>speed-to-lead</strong> — calling within 60 seconds can produce up to 4× more sales versus the ~48-hour average, at zero extra ad spend. Split-test everything; reuse one winning formula across pages.</p>
+    <p>The second half of the message-match chain. Key levers: message-match the exact search; social proof; a founder video that sells <em>you</em>; the form on the landing page itself (not a secondary page); and <strong>speed-to-lead</strong> — calling within 60 seconds can produce up to 4× more sales versus the ~48-hour average, at zero extra ad spend. Split-test everything; reuse one winning formula across pages.</p>
   </div>
 
   <div class="block reveal" id="automation">
     <h2>Automating the whole account with Claude Code</h2>
-    <p>The strategy stays yours; Claude is the fast hands. After a one-time API/OAuth setup, Claude Code can build a configured search campaign from your domain, bulk-generate ads (headlines, descriptions, sitelinks, callouts — hundreds in minutes), generate matching landing pages, apply the universal negative-keyword list, build a ROAS dashboard, audit the account on request, and mine negative search terms from live data. It <strong>proposes, you approve</strong> before anything goes live — mandatory on a real ad-spend account.</p>
+    <p>The strategy stays yours; Claude is the fast hands. After a one-time API/OAuth setup, Claude Code can build a configured search campaign from your domain, bulk-generate ads (RSAs with full asset sets - headlines, descriptions, sitelinks, callouts - across every ad group in minutes), generate matching landing pages, apply the universal negative-keyword list, build a ROAS dashboard, audit the account on request, and mine negative search terms from live data. It <strong>proposes, you approve</strong> before anything goes live — mandatory on a real ad-spend account.</p>
   </div>
 
   <div class="block reveal" id="compliance">
